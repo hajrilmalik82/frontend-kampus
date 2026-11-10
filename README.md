@@ -8,7 +8,7 @@ Proyek portofolio frontend untuk portal kampus dan sistem penerimaan mahasiswa b
 
 ### 1. Clone Repository
 ```bash
-git clone <url-repository-anda>
+git clone https://github.com/hajrilmalik82/frontend-kampus.git
 cd frontend-app
 ```
 
