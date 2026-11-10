@@ -12,7 +12,7 @@ export const Footer = () => {
                 <GraduationCap className="w-6 h-6" />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
-                Universitas Nusantara
+                Universitas HM
               </span>
             </div>
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
@@ -36,7 +36,7 @@ export const Footer = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#6c3b5d] shrink-0" />
-                <span>pmb@nusantara.ac.id</span>
+                <span>pmb@universitashm.ac.id</span>
               </div>
             </div>
           </div>
@@ -56,8 +56,8 @@ export const Footer = () => {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>&copy; {new Date().getFullYear()} Universitas Nusantara. Seluruh hak cipta dilindungi.</p>
-          <p className="text-slate-600">Enterprise Feature-Driven Architecture</p>
+          <p>&copy; {new Date().getFullYear()} Universitas HM. Hak Cipta oleh Hajril Malik.</p>
+          <p className="text-slate-600">Frontend Portfolio Project</p>
         </div>
       </div>
     </footer>

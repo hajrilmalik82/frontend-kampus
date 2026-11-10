@@ -16,7 +16,7 @@ export const Navbar = () => {
           </div>
           <div>
             <span className="text-xl font-bold tracking-tight text-slate-900 block leading-tight">
-              Universitas Nusantara
+              Universitas HM
             </span>
             <span className="text-xs text-slate-500 font-medium tracking-wide uppercase">
               Excellence & Innovation

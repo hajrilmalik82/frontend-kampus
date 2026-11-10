@@ -1,72 +1,34 @@
-# Universitas Nusantara - Sistem Informasi Kampus & PMB
+# Universitas HM - Web Portal & PMB
 
-Aplikasi frontend modern untuk Universitas Nusantara (Landing Page Kampus & Sistem Penerimaan Mahasiswa Baru) yang dibangun dengan standar **Feature-Driven Architecture (FDA)** menggunakan React 19, TypeScript, Vite, Tailwind CSS, dan TanStack Query.
-
----
-
-## 🚀 Tech Stack
-
-- **Framework:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Bundler:** [Vite](https://vite.dev/)
-- **Routing:** [React Router v7](https://reactrouter.com/) (Code-splitting & lazy loading)
-- **Data Caching & State:** [TanStack React Query v5](https://tanstack.com/query/latest)
-- **HTTP Client:** [Axios](https://axios-http.com/)
-- **Styling:** [Tailwind CSS v3](https://tailwindcss.com/) + [clsx](https://github.com/lukeed/clsx) + [tailwind-merge](https://github.com/dcastil/tailwind-merge)
-- **Icons:** [Lucide React](https://lucide.dev/)
+Proyek portofolio frontend untuk portal kampus dan sistem penerimaan mahasiswa baru (PMB) Universitas HM.
 
 ---
 
-## 📁 Struktur Direktori (Feature-Driven Architecture)
+## ⚙️ Panduan Instalasi & Menjalankan Proyek
 
+### 1. Clone Repository
+```bash
+git clone <url-repository-anda>
+cd frontend-app
 ```
-src/
-├── app/                  # Root provider global (React Query & Error Boundary)
-├── components/           # Komponen reusable murni
-│   ├── feedback/         # Loading spinner & ErrorBoundary
-│   ├── layout/           # Layout global (Navbar & Footer)
-│   └── ui/               # Primitif UI atomik (Button)
-├── config/               # Parsing variabel environment terpusat (env.ts)
-├── features/             # Modul domain bisnis (Feature-Driven)
-│   ├── landing/          # Fitur landing page kampus (Hero, Fakultas, Jalur Masuk)
-│   └── registration/     # Fitur pendaftaran PMB (Form, kalkulasi biaya dinamis, mock data)
-├── lib/                  # Inisialisasi library eksternal (axios.ts, queryClient.ts)
-├── pages/                # Layer perakitan halaman (LandingPage, RegistrationPage)
-├── routes/               # Manajemen navigasi terpusat (paths.ts & index.tsx)
-└── utils/                # Utility helpers (cn.ts)
+
+### 2. Instalasi Dependencies
+```bash
+npm install
+```
+
+### 3. Menjalankan di Mode Development
+```bash
+npm run dev
+```
+Buka browser di `http://localhost:5173`.
+
+### 4. Build untuk Production
+```bash
+npm run build
 ```
 
 ---
 
-## 🛠️ Instalasi & Menjalankan Proyek
-
-1. **Clone repository:**
-   ```bash
-   git clone <url-repository-anda>
-   cd frontend-app
-   ```
-
-2. **Pasang dependensi:**
-   ```bash
-   npm install
-   ```
-
-3. **Jalankan development server:**
-   ```bash
-   npm run dev
-   ```
-   Buka `http://localhost:5173` pada browser Anda.
-
-4. **Build untuk production:**
-   ```bash
-   npm run build
-   ```
-
-5. **Linter check:**
-   ```bash
-   npm run lint
-   ```
-
----
-
-## 📄 Lisensi
-Hak Cipta &copy; 2026 Universitas Nusantara. Seluruh hak cipta dilindungi.
+## 👤 Hak Cipta
+&copy; 2026 Universitas HM. Hak Cipta oleh **Hajril Malik**.
