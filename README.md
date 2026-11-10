@@ -21,20 +21,17 @@ Aplikasi frontend modern untuk Universitas Nusantara (Landing Page Kampus & Sist
 ```
 src/
 ├── app/                  # Root provider global (React Query & Error Boundary)
-├── assets/               # Asset statis global
-├── components/           # Komponen reusable (bebas aturan bisnis)
-│   ├── feedback/         # Loading spinner, ErrorBoundary, EmptyState
-│   ├── layout/           # Layout global (Navbar, Footer)
-│   └── ui/               # Primitif UI atomik (Button, Input)
+├── components/           # Komponen reusable murni
+│   ├── feedback/         # Loading spinner & ErrorBoundary
+│   ├── layout/           # Layout global (Navbar & Footer)
+│   └── ui/               # Primitif UI atomik (Button)
 ├── config/               # Parsing variabel environment terpusat (env.ts)
 ├── features/             # Modul domain bisnis (Feature-Driven)
 │   ├── landing/          # Fitur landing page kampus (Hero, Fakultas, Jalur Masuk)
 │   └── registration/     # Fitur pendaftaran PMB (Form, kalkulasi biaya dinamis, mock data)
-├── hooks/                # Custom hooks global
 ├── lib/                  # Inisialisasi library eksternal (axios.ts, queryClient.ts)
 ├── pages/                # Layer perakitan halaman (LandingPage, RegistrationPage)
 ├── routes/               # Manajemen navigasi terpusat (paths.ts & index.tsx)
-├── types/                # TypeScript shared types
 └── utils/                # Utility helpers (cn.ts)
 ```
 
