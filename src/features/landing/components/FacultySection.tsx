@@ -1,18 +1,32 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { PATHS } from '@/routes/paths'
 import {
-  DUMMY_FACULTIES,
-  DUMMY_STUDY_PROGRAMS,
+  useAdmissionOptionsQuery,
   formatCurrency,
 } from '@/features/registration'
 import { ArrowUpRight, CheckCircle } from 'lucide-react'
 
 export const FacultySection = () => {
-  const [activeFacultyId, setActiveFacultyId] = useState(DUMMY_FACULTIES[0].id)
+  const { data: optionsData } = useAdmissionOptionsQuery()
 
-  const activeFaculty = DUMMY_FACULTIES.find((f) => f.id === activeFacultyId) || DUMMY_FACULTIES[0]
-  const prodis = DUMMY_STUDY_PROGRAMS.filter((p) => p.facultyId === activeFacultyId)
+  const faculties = useMemo(() => optionsData?.faculties || [], [optionsData])
+  const studyPrograms = useMemo(() => optionsData?.studyPrograms || [], [optionsData])
+
+  const [selectedFacultyId, setSelectedFacultyId] = useState<string>('')
+
+  // Pastikan ID fakultas aktif selalu valid
+  const activeFaculty = useMemo(() => {
+    if (!faculties.length) return null
+    return faculties.find((f) => f.id === selectedFacultyId) || faculties[0]
+  }, [faculties, selectedFacultyId])
+
+  const prodis = useMemo(() => {
+    if (!activeFaculty) return []
+    return studyPrograms.filter((p) => String(p.facultyId) === String(activeFaculty.id))
+  }, [studyPrograms, activeFaculty])
+
+  if (!activeFaculty) return null
 
   return (
     <section id="fakultas" className="py-20 bg-white border-y border-slate-100">
@@ -31,19 +45,22 @@ export const FacultySection = () => {
 
         {/* Tab Fakultas */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
-          {DUMMY_FACULTIES.map((faculty) => (
-            <button
-              key={faculty.id}
-              onClick={() => setActiveFacultyId(faculty.id)}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                activeFacultyId === faculty.id
-                  ? 'bg-[#6c3b5d] text-white shadow-md shadow-[#6c3b5d]/20'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
-            >
-              {faculty.code} - {faculty.name}
-            </button>
-          ))}
+          {faculties.map((faculty) => {
+            const isActive = activeFaculty.id === faculty.id
+            return (
+              <button
+                key={faculty.id}
+                onClick={() => setSelectedFacultyId(faculty.id)}
+                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                  isActive
+                    ? 'bg-[#6c3b5d] text-white shadow-md shadow-[#6c3b5d]/20'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {faculty.code} - {faculty.name}
+              </button>
+            )
+          })}
         </div>
 
         {/* Detail Fakultas Aktif */}
@@ -57,7 +74,7 @@ export const FacultySection = () => {
                 {activeFaculty.name}
               </h3>
               <p className="text-sm text-slate-600 mt-1 max-w-xl">
-                {activeFaculty.description}
+                {activeFaculty.description || `Program studi unggulan di bawah naungan ${activeFaculty.name}.`}
               </p>
             </div>
             <Link
@@ -87,7 +104,7 @@ export const FacultySection = () => {
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 pt-1">
                     <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Akreditasi A & Kurikulum Industri</span>
+                    <span>Akreditasi Unggul & Kurikulum Odoo</span>
                   </div>
                 </div>
 
