@@ -1,4 +1,5 @@
 import { useState, useMemo, type FormEvent } from 'react'
+import { env } from '@/config/env'
 import {
   useAdmissionOptionsQuery,
   useSubmitAdmissionMutation,
@@ -156,7 +157,7 @@ export const RegistrationForm = ({ onSuccess }: RegistrationFormProps) => {
           {isOptionsError && (
             <div className="mb-6 p-3.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between">
               <span>
-                Backend Odoo (<code>localhost:8069</code>) sedang offline. Menampilkan data cadangan lokal.
+                Backend Odoo (<code>{env.API_BASE_URL}</code>) sedang tidak dapat dijangkau. Menampilkan data cadangan lokal.
               </span>
               <button
                 type="button"
